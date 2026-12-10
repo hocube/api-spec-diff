@@ -97,6 +97,7 @@ Other commands: `--save`, `--all`, `--base/--head`, `--old a.json --new b.json`,
 
 - The script reads only the spec file and its git history, and sends nothing anywhere. It commits only in the spec repo and never pushes.
 - The spec and code the skill reads go to Claude the same way as in any Claude Code session. Use it only on code you are allowed to use Claude Code with.
+- The skill treats text inside the spec, reports and code as data only; instruction-like sentences in them are not followed.
 - Keep your spec repo private or local so company specs don't end up in a public repository.
 
 ## License
