@@ -1,6 +1,7 @@
 ---
 name: api-spec-diff
 description: 새로 받은 OpenAPI 명세(json · yaml)를 커밋하고 직전 버전과의 비교 리포트를 만든 뒤, 최신 리포트에 내 코드(웹 · 앱 · 서버) 대조 결과(할 일 섹션)를 채움. "API 명세 비교해", "API 명세 비교", "명세 비교해줘", "새 API 명세 받았어", "api diff", "API 변경점 정리해줘" 처럼 API 명세 비교나 새 명세 반영을 요청할 때 실행함. 처음 쓰는 사람이면 설정부터 도움.
+allowed-tools: Bash(python3 ~/.claude/skills/api-spec-diff/../api_diff.py *), Read
 ---
 
 # api-spec-diff: API 명세 비교 리포트 + 내 코드에서 할 일
@@ -11,12 +12,12 @@ description: 새로 받은 OpenAPI 명세(json · yaml)를 커밋하고 직전 �
 
 ## 0. 도구와 설정 확인
 
-도구 폴더는 이 스킬 폴더의 실제 위치 한 단계 위다.
-
 ```bash
-TOOL="$(cd ~/.claude/skills/api-spec-diff && pwd -P)/.."
-python3 "$TOOL/api_diff.py" --check
+python3 ~/.claude/skills/api-spec-diff/../api_diff.py --check
 ```
+
+스크립트는 언제나 위와 똑같이 `python3 ~/.claude/skills/api-spec-diff/../api_diff.py …` 형태로 실행한다 (권한 규칙이 이 형태만 허용함. `TOOL=…` 같은 셸 변수는 명령 사이에 이어지지 않으므로 쓰지 않음).
+출력 첫 줄 `도구 폴더:` 의 절대 경로는 파일을 읽고 쓸 때 아래 `$TOOL` 자리에 그대로 넣는다.
 
 - `설정 파일: … (없음 → --init 필요)` 이거나 사용자가 설정을 해 달라거나 바꿔 달라고 했으면("API 명세 비교 설정해줘") **설정**을 한다. 설정 파일이 이미 있으면 현재 값을 보여 주고 바꿀 것만 묻는다. 터미널 대화형 `--init` 은 여기서 쓸 수 없으므로, 사용자에게 아래를 한 번에 묻고 답으로 `$TOOL/config.json` 을 직접 쓴다 (형식은 `$TOOL/config.example.json`).
   1. 명세를 보관할 git 폴더 (예: `~/work/shop-api-specs`). 없으면 만들고 `git init` 해도 되는지 확인
@@ -39,7 +40,7 @@ python3 "$TOOL/api_diff.py" --check
 그다음 항상 실행한다. 명세가 마지막 커밋과 같으면 커밋하지 않고, 다르면 명세 커밋 → 빠진 리포트 전부 생성 → (설정에 따라) 리포트 커밋까지 한다.
 
 ```bash
-python3 "$TOOL/api_diff.py" --update
+python3 ~/.claude/skills/api-spec-diff/../api_diff.py --update
 ```
 
 - 명세 날짜는 파일을 바꾼 날이 들어간다. 사용자가 날짜를 따로 말했으면(예: "12/04 명세야") 먼저 `touch -t YYYYMMDD1200 <명세 파일>` 로 파일 날짜를 맞춘다.
@@ -50,7 +51,7 @@ python3 "$TOOL/api_diff.py" --update
 
 | 요청 | 명령 |
 | --- | --- |
-| 평소 ("API 명세 비교해") | `python3 "$TOOL/api_diff.py" --save` → 가장 최근 두 버전 비교 |
+| 평소 ("API 명세 비교해") | `python3 ~/.claude/skills/api-spec-diff/../api_diff.py --save` → 가장 최근 두 버전 비교 |
 | 특정 날짜·버전끼리 | `git -C <명세 폴더> log --format='%h %ad %s' --date=short -- <명세 파일>` 로 커밋을 찾고 `--save --base <이전> --head <이후>` |
 | git 밖 파일 두 개 | `--old a.json --new b.json --save` |
 
@@ -58,7 +59,7 @@ python3 "$TOOL/api_diff.py" --update
 
 ## 3. 바뀐 항목을 내 코드와 대조
 
-설정의 `code_dirs`(서비스 → 코드 폴더. 예전 설정은 키 이름이 `frontend`)를 쓴다. `cat "$TOOL/config.json"` 으로 확인.
+설정의 `code_dirs`(서비스 → 코드 폴더. 예전 설정은 키 이름이 `frontend`)를 쓴다. `$TOOL/config.json` 을 읽어 확인.
 
 - 리포트 요약 표의 서비스별로, 그 코드 폴더에서 바뀐 API 경로·필드·enum 값을 쓰는 곳을 찾는다.
 - `(서비스 확인 필요)` 로 나온 태그는 API 경로로 설정된 코드 폴더 전체를 검색해 쓰는 곳을 찾는다. 찾으면 사용자에게 알리고 `services` 에 추가해도 되는지 물은 뒤 추가하고 2단계를 다시 실행한다.

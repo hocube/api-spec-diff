@@ -616,6 +616,7 @@ def init(path: Path):
 
 
 def check(cfg, path):
+    print(f"도구 폴더: {HERE}")
     print(f"설정 파일: {path} ({'있음' if path.exists() else '없음 → --init 필요'})")
     print(f"명세 저장소: {REPO} ({'git 저장소' if REPO and (REPO / '.git').exists() else '확인 필요'})")
     sp = REPO / SPEC if REPO and SPEC else None
