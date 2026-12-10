@@ -1,0 +1,7 @@
+# 각자의 설정 (명세 위치 · 서비스 이름 · 코드 경로)
+config.json
+# 도구 폴더에서 파일 두 개를 비교했을 때 생기는 리포트
+api-spec-reports/
+__pycache__/
+*.pyc
+.DS_Store

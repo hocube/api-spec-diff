@@ -1,0 +1,24 @@
+{
+  "spec_repo": "~/work/shop-api-specs",
+  "spec_file": "shop-api.json",
+  "reports_dir": "api-spec-reports",
+  "commit_reports": true,
+  "services": {
+    "주문": "쇼핑몰 웹",
+    "상품": "쇼핑몰 웹",
+    "회원": "회원 앱",
+    "쿠폰": "관리자 콘솔"
+  },
+  "code_dirs": {
+    "쇼핑몰 웹": [
+      "~/work/shop-web"
+    ],
+    "회원 앱": [
+      "~/work/member-app"
+    ],
+    "관리자 콘솔": [
+      "~/work/shop-monorepo/apps/admin"
+    ]
+  },
+  "todo_title": "프론트에서 할 일"
+}
